@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Recruiter Profile Chart</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+    <link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+
+  </head>
+  <body>
+    <div class="container">
+      <h2 class="text-center mb-5">📊 Recruiter Profile Dashboard</h2>
+
+      <!-- Recruiter Filters -->
+      <div class="row g-4 mb-4">
+        <div class="col-md-4">
+          <div class="card-box">
+            <label for="recruiterSelect" class="form-label">👤 Recruiter</label>
+            <select id="recruiterSelect" class="form-select">
+              <option value="1">Jatin</option>
+              <option value="2">Vineet</option>
+              <option value="3">Pushti</option>
+              <option value="4">Deboshmita</option>
+              <option value="5">Vishwa</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card-box">
+            <label for="filterSelect" class="form-label">⏳ Time Filter</label>
+            <select id="filterSelect" class="form-select">
+              <option value="currentMonth">Current Month</option>
+              <option value="lastMonth">Last Month</option>
+              <option value="year">Year</option>
+              <option value="custom">Custom Range</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+
+          <!-- Custom date range -->
+          <div id="customRange" class="d-none ">
+            <div class="card-box">
+              <label for="filterValue" class="form-label">📅 Date</label>
+              <div class="d-flex gap-2">
+                <input type="date" id="startDate" class="form-control ">
+                <input type="date" id="endDate" class="form-control">
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="row g-4 mb-4">
+        <div class="col-md-3">
+          <div class="stat-card total">
+            <i class="bi bi-people-fill stat-icon text-primary"></i>
+            <div class="stat-value" id="totalStat">0</div>
+            <div class="stat-label fw-bolder text-primary">Total Profiles</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card success">
+            <i class="bi bi-check-circle-fill stat-icon text-success"></i>
+            <div class="stat-value" id="successStat">0</div>
+            <div class="stat-label fw-bolder text-success ">Success</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card rejected">
+            <i class="bi bi-x-circle-fill stat-icon text-danger"></i>
+            <div class="stat-value" id="rejectedStat">0</div>
+            <div class="stat-label fw-bolder text-danger">Rejected</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card pipeline">
+            <i class="bi bi-hourglass-split stat-icon text-warning"></i>
+            <div class="stat-value" id="pipelineStat">0</div>
+            <div class="stat-label fw-bolder text-warning">Pipeline</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <div class="chart-container">
+        <canvas id="profileChart"></canvas>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
